@@ -2,6 +2,10 @@
   "name": "evloid-monorepo",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24.15.0"
+  },
   "scripts": {
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
