@@ -1,5 +1,6 @@
 # Open Agentic Web — Spec & Reference Format Notes
 
+- **Written against:** **MVP Profile 0.3 (18 November 2026)** on **11 December 2026** (verified from `cognizant-ai-labs/agentic-web` commit `a0ceda3`; 0.3 differs from MVP Profile 0.2 of 6 Nov 2026 only in two fixed SharePoint links and two typos, with no normative rule changes).
 - **Sources inspected:** `cognizant-ai-labs/agentic-web` (`docs/worldwide_agentic_web_mvp_spec.md` — **MVP Profile 0.3, 18 Nov 2026**; `README.md`; `examples/*`; `skills/agentify-website/runtime/*`; `skills/agentify-website/templates/*`; `skills/agentify-website/references/linking.md`; `skills/agentify-website/scripts/build_network.mjs`).
 - **Licenses:**
   - `cognizant-ai-labs/agentic-web`: **Apache License 2.0** (`LICENSE`).
@@ -155,38 +156,41 @@ Verified in `runtime/generated/graph.gen.mjs`, `runtime/kernel.js:63-90,196-201`
 
 ---
 
-## 3. Proposed Team Monorepo Skeleton (Plan Only — Not Yet Created)
+## 3. Team Monorepo Skeleton
 
-Because `main` currently has only `README.md`, no old desktop-browser code needs archiving. Proposed pnpm workspace layout for all 5 team members:
+Because `main` started with only `README.md`, no old desktop-browser code needed archiving. Current pnpm workspace layout for all 5 team members:
 
 ```text
 agentic-browser/
 ├── package.json                  # Workspace root scripts (test, typecheck, build, lint) + shared devDeps
-├── pnpm-workspace.yaml           # Declares packages/*
+├── pnpm-workspace.yaml           # Declares packages/* and apps/*
 ├── tsconfig.base.json            # Strict TS settings shared across all packages
 ├── .gitignore                    # node_modules, dist, .env*, coverage, .firebase
 ├── docs/
 │   └── spec-notes.md             # This file
-└── packages/
-    ├── schema/                   # Member 4 (Dhanya) — Shared TS types + Zod schemas + contracts
-    │   ├── package.json
-    │   ├── tsconfig.json
-    │   └── src/index.ts
-    ├── validator/                # Member 4 (Dhanya) — validate(), rules v1/v2, Ajv checks, fixtures
-    │   ├── package.json
-    │   ├── tsconfig.json
-    │   ├── src/index.ts
-    │   └── tests/
-    ├── exporter/                 # Member 3 — Static bundle builder + zip (fflate)
-    │   ├── package.json
-    │   └── src/index.ts
+├── packages/
+│   ├── schema/                   # Member 4 (Dhanya) — Shared TS types + Zod schemas + contracts
+│   │   ├── package.json
+│   │   ├── tsconfig.json
+│   │   └── src/index.ts
+│   ├── validator/                # Member 4 (Dhanya) — validate(), rules v1/v2, Ajv checks, fixtures
+│   │   ├── package.json
+│   │   ├── tsconfig.json
+│   │   └── src/index.ts
+│   └── exporter/                 # Member 3 — Static bundle builder + zip (fflate)
+│       ├── package.json
+│       ├── tsconfig.json
+│       └── src/index.ts
+└── apps/
     ├── site/                     # Members 1, 2, 3, 5 — Main Evloid React/Vite app + Firebase Site A
     │   ├── package.json
-    │   └── src/
+    │   ├── tsconfig.json
+    │   └── src/index.ts
     └── peer-site/                # Member 4 (Dhanya) — Scholarship peer network + Firebase Site B
         ├── package.json
-        └── public/
+        ├── tsconfig.json
+        └── src/index.ts
 ```
 
-- **Shared root config ownership:** Land the minimal root skeleton (`pnpm-workspace.yaml`, root `package.json`, `tsconfig.base.json`, `.gitignore`, empty placeholder `packages/*`) in one clean early PR to `main` so all 5 members branch/rebase onto the same workspace layout without merge conflicts.
-- **Dependency flow:** `validator`, `exporter`, `site`, `peer-site` depend on `@evloid/schema` (`workspace:*`); `site` and `exporter` depend on `@evloid/validator` (`workspace:*`).
+- **Shared root config ownership:** The minimal root skeleton (`pnpm-workspace.yaml`, root `package.json`, `tsconfig.base.json`, `.gitignore`, placeholder `packages/*` and `apps/*`) landed on `main` via PR #1 so all 5 members branch from the same workspace layout without merge conflicts.
+- **Dependency flow:** `packages/validator`, `packages/exporter`, `apps/site`, and `apps/peer-site` depend on `@evloid/schema` (`workspace:*`); `apps/site` and `packages/exporter` depend on `@evloid/validator` (`workspace:*`).
