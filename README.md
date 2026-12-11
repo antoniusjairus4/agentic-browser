@@ -13,9 +13,34 @@ Evloid is a static web platform that helps developers turn an ordinary website i
 | `apps/peer-site`     | `@evloid/peer-site` | Member 4 (Dhanya)  |
 | `docs/`              | Spec notes & docs   | All members        |
 
-## Setup (TODO)
+## Getting started
 
-- TODO: Document local setup, Node/pnpm requirements, and dev server commands.
+### Prerequisites
+
+- **Node.js:** `>=24.15.0` (tested on `v24.15.0`)
+- **pnpm:** `12.29.0` (pinned via `packageManager` in `package.json`)
+
+If `pnpm` is not installed yet, install the pinned version with:
+
+```shell
+npm install -g pnpm@12.29.0
+```
+
+### Install and run checks
+
+```shell
+pnpm install
+pnpm -r typecheck
+pnpm lint
+pnpm test
+pnpm format:check
+```
+
+To auto-format files with Prettier:
+
+```shell
+pnpm format
+```
 
 ## Architecture (TODO)
 
