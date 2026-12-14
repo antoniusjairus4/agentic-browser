@@ -61,6 +61,56 @@ Coordinate CSP and key handling with Member 3 and the UI with Member 2. Later ad
 - Treat external manifests, peer networks, tool responses, and generated text as untrusted data. Runtime policy owns network dispatch, private-context filtering, write confirmation, and limits.
 - Use fictional sample data. Never put real keys, student records, or credentials in the repo or demo artifacts.
 
+## Team demo network format
+
+Use the following as the shared format for Evloid's admissions demo. Members 1, 2, and 4 should use the same field names and IDs in the editor, schema, validator, fixtures, and network. Members 3 and 5 should use them when integrating runtime actions and consent. This is a team contract for the demo; confirm reference-runtime details marked for verification in `docs/spec-notes.md` before claiming specification conformance.
+
+The published network file is `evloid_admissions.network.json`. Its agent list is top-level `tools[]`; the front agent is selected in the manifest, not by a `front_man` field in this file. Site actions are registered through the manifest and appear to agents as `website_get_courses` and `website_calculate_fee`; they are not entries in an agent's `tools[]` list.
+
+```json
+{
+  "metadata": { "description": "Fictional college admissions guide" },
+  "link_slots": { "scholarships": {} },
+  "tools": [
+    {
+      "name": "admission_coordinator",
+      "function": { "description": "Routes admissions questions to the right specialist" },
+      "instructions": "Help with fictional college admissions. Delegate course questions to course_agent, fee questions to fee_agent, and scholarship questions to the scholarships peer. Do not invent fees or eligibility decisions.",
+      "tools": ["course_agent", "fee_agent", "scholarships"]
+    },
+    {
+      "name": "course_agent",
+      "function": { "description": "Answers questions about available courses" },
+      "instructions": "Use website_get_courses for the fictional course catalogue. Answer only from its returned data.",
+      "tools": []
+    },
+    {
+      "name": "fee_agent",
+      "function": { "description": "Answers annual tuition questions" },
+      "instructions": "Use website_calculate_fee for annual tuition. Never calculate or guess a fee in the model.",
+      "tools": []
+    }
+  ]
+}
+```
+
+The main site's `agent-manifest.json` entry uses `name: "evloid_admissions"`, `front_man: "admission_coordinator"`, and `hocon: "./evloid_admissions.network.json"`. Its `actions.agentTools[]` names are `get_courses` and `calculate_fee`. Set router configuration, action module/bridge paths, and the allowed peer origin when Members 3, 4, and 5 have confirmed their deployment details; do not publish example URLs as real destinations.
+
+The main site's `links.json` uses this shape, replacing the example URL with the peer site's actual HTTPS network URL. The URL's final path component must match the peer network's declared name.
+
+```json
+{
+  "version": 1,
+  "networks": {
+    "evloid_admissions": {
+      "scholarships": "https://peer.example.invalid/scholarship_network"
+    }
+  }
+}
+```
+
+Use fictional annual tuition data in INR: `bsc_computer_science` = 80000, `bba` = 65000, and `ba_design` = 70000. `get_courses` takes an empty object and returns `courses[]` with `id`, `name`, and `annual_fee_inr`. `calculate_fee` takes `{ "course_id": string }` and returns `course_id`, `currency: "INR"`, and `annual_fee_inr` from that table; reject unknown IDs. Both actions are read-only. Scholarship information comes from the peer and does not silently alter this fee calculation.
+
 ## Working and verification rules
 
 - Use a feature branch and PR for team changes; avoid direct commits to `main`. Coordinate shared config and cross-workspace edits with the affected owners.
