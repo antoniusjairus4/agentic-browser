@@ -1,0 +1,11 @@
+{
+  "metadata": { "description": "   " },
+  "tools": [
+    {
+      "name": "course_agent",
+      "function": { "description": "Answers questions about available courses" },
+      "instructions": "Use website_get_courses for the fictional course catalogue.",
+      "tools": []
+    }
+  ]
+}
