@@ -1,0 +1,17 @@
+{
+  "metadata": { "description": "Fictional college admissions guide" },
+  "tools": [
+    {
+      "name": "course_agent",
+      "function": { "description": "Answers questions about available courses" },
+      "instructions": "Use website_get_courses for the fictional course catalogue.",
+      "tools": []
+    },
+    {
+      "name": "course_agent",
+      "function": { "description": "Duplicate agent name" },
+      "instructions": "This duplicate name should fail rule V04.",
+      "tools": []
+    }
+  ]
+}

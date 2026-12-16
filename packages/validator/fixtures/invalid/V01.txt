@@ -1,0 +1,5 @@
+{
+  "metadata": { "description": "Malformed JSON missing closing braces" },
+  "tools": [
+    {
+      "name": "broken_agent"

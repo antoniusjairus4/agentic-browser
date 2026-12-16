@@ -1,0 +1,24 @@
+{
+  "metadata": { "description": "Fictional college admissions guide" },
+  "link_slots": { "scholarships": {} },
+  "tools": [
+    {
+      "name": "admission_coordinator",
+      "function": { "description": "Routes admissions questions to the right specialist" },
+      "instructions": "Help with fictional college admissions. Delegate course questions to course_agent, fee questions to fee_agent, and scholarship questions to the scholarships peer. Do not invent fees or eligibility decisions.",
+      "tools": ["course_agent", "fee_agent", "scholarships"]
+    },
+    {
+      "name": "course_agent",
+      "function": { "description": "Answers questions about available courses" },
+      "instructions": "Use website_get_courses for the fictional course catalogue. Answer only from its returned data.",
+      "tools": []
+    },
+    {
+      "name": "fee_agent",
+      "function": { "description": "Answers annual tuition questions" },
+      "instructions": "Use website_calculate_fee for annual tuition. Never calculate or guess a fee in the model.",
+      "tools": []
+    }
+  ]
+}
