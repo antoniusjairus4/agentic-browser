@@ -206,7 +206,14 @@ importers:
 
   apps/peer-site: {}
 
-  apps/site: {}
+  apps/site:
+    devDependencies:
+      '@evloid/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
+      '@evloid/validator':
+        specifier: workspace:*
+        version: link:../../packages/validator
 
   packages/exporter: {}
 
